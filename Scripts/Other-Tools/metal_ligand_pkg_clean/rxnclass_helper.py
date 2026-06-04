@@ -62,7 +62,6 @@ REACTION_CLASS_TO_PREFIX: Dict[str, str] = {
     "oxidative_addition": "OA",
     "reductive_elimination": "RE",
     "migratory_insertion": "MI",
-    "beta_hydride_elimination": "BHE",
     "transmetalation": "TM",
 }
 

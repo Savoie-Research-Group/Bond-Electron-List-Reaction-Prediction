@@ -59,8 +59,6 @@ _CHECKER_DEFS: List[Tuple[str, str, str]] = [
     ("RE",        "FailRE_only_checker.py",          "determine_reductive_elimination_inplace"),
     ("MI",        "FailMI_only_checker.py",          "determine_migratory_insertion_inplace"),
     ("BXA",       "FailBXA_only_checker.py",         "determine_beta_atom_elimination_inplace"),
-    ("BXA_noH",   "FailBXA-noBHE_only_checker.py",  "determine_beta_atom_elimination_inplace"),
-    ("BXE",       "FailBXE_only_checker.py",         "determine_beta_heteroatom_elimination_inplace"),
     ("CH",        "FailCH_only_checker.py",          "determine_ch_activation_inplace"),
     ("MET",       "FailMET_only_checker.py",         "determine_metathesis_inplace"),
     ("TM",        "FailTM_only_checker.py",          "determine_transmetalation_inplace"),

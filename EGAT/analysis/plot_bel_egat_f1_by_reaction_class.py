@@ -46,7 +46,7 @@ LABELS_7 = [
 LABELS_10 = LABELS_7 + ["Agnostic-20", "Agnostic-50", "Agnostic-100"]
 
 # Abbreviations (reaction-class key); x-axis shows these; glossary gives full names
-ABBREV_7 = ["OA", "RE", "CH", "BXE", "MI", "TM", "MET"]
+ABBREV_7 = ["OA", "RE", "CH", "BAE", "MI", "TM", "MET"]
 ABBREV_10 = ABBREV_7 + ["A20", "A50", "A100"]
 assert len(LABELS_7) == len(ABBREV_7) and len(LABELS_10) == len(ABBREV_10)
 
@@ -124,7 +124,7 @@ def _reaction_class_glossary_lines() -> tuple[str, str]:
         r"$\mathbf{OA}$ — Oxidative addition" + _G
         + r"$\mathbf{RE}$ — Reductive elimination" + _G
         + r"$\mathbf{CH}$ — C–H activation" + _G
-        + r"$\mathbf{BXE}$ — $\beta$-atom elimination" + _G
+        + r"$\mathbf{BAE}$ — $\beta$-atom elimination" + _G
         + r"$\mathbf{MI}$ — Migratory insertion"
     )
     line2 = (

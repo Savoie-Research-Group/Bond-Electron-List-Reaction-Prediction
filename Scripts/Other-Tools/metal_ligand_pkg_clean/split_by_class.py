@@ -101,7 +101,7 @@ def main():
     ap.add_argument("input", type=Path, help="Input JSONL (full set, all classes).")
     ap.add_argument(
         "--class", dest="target_class", required=True,
-        help="Target reaction class (e.g. TM, BXA, RE, OA, MI, CH, MET, BXE).",
+        help="Target reaction class (e.g. TM, BXA, RE, OA, MI, CH, MET).",
     )
     ap.add_argument(
         "--ratio", type=float, default=1.0,

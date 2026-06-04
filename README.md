@@ -13,7 +13,7 @@ Scripts/
 │   ├── jsonl-cleansing/         # raw JSONL -> compressed adjacency/BEL; filtering, balancing, token counts
 │   │   └── bem2llm/             # bond-electron-matrix (BEM) -> LLM BEL text format
 │   └── metal_ligand_pkg_clean/  # rule-based reaction-class checkers + corpus building
-│       ├── *_only_checker.py     # the seven per-class checkers (OA/RE/CH/BXE(=BAE)/MI/TM/MET) + Fail* variants
+│       ├── *_only_checker.py     # the seven per-class checkers (OA/RE/CH/BXA(=BAE)/MI/TM/MET) + Fail* variants
 │       ├── bel_parser.py         # parse BEL files into the records the checkers consume
 │       ├── helper/               # SFT-corpus builders (positives/negatives, path/direction handling)
 │       └── metal_ligand/         # importable package: matrices, electron counting, labels, YARP helpers
