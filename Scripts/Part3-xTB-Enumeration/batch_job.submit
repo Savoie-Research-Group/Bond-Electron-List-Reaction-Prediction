@@ -1,0 +1,45 @@
+# HTCondor submit file for SSM/IRC batch jobs
+# file: batch_job.submit
++SingularityImage = "osdf:///ospool/ap40/data/zhao.li/ssm_irc_workflow.sif"
+NAME=SSM-IRC-batch
+
+# --- Job Execution ---
+executable = run_ssm_irc.sh
+arguments = $(zip_abspath)
+
+# --- Input Transfer ---
+# Transfer the wrapper script and the input zip file
+transfer_input_files = run_ssm_irc.sh, $(zip_abspath)
+
+# --- Output Transfer ---
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+transfer_output_files = results.tar.gz
+
+# Remap output to organized directory structure
+# $(zip_relpath) comes from the second column of your input file
+transfer_output_remaps = "results.tar.gz = /home/zhao.li/All-R1-GoldDIGR/$(NAME)/$(zip_relpath)_results.tar.gz"
+
+# --- Resources ---
+# SSM/IRC is single-threaded, needs moderate memory
+requirements = (Machine != "")
+request_cpus = 1
+request_memory = 4 GB
+request_disk = 10 GB
+
+# --- Logging ---
+output = logs/$(Cluster)_$(Process).out
+error = logs/$(Cluster)_$(Process).err
+log = logs/$(Cluster)_$(Process).log
+
+# --- Queue ---
+# Input file format (two columns, space or comma separated):
+# Column 1 (zip_abspath): Absolute path to input zip file
+# Column 2 (zip_relpath): Relative path / job ID for output naming
+#
+# Example file_list.txt:
+# /path/to/job_0001.zip, dataset1/reaction_0001
+# /path/to/job_0002.zip, dataset1/reaction_0002
+
+queue zip_abspath, zip_relpath from $(input_list)
+

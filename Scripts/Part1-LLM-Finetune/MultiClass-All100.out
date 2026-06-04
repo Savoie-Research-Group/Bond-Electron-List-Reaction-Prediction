@@ -1,0 +1,47 @@
+============================================================
+EVALUATION RESULTS
+============================================================
+Evaluated examples: 38264
+
+--- Applicability: SKIPPED (--skip-plausibility) ---
+
+--- Pair-level ---
+TP=52035 FP=34952 FN=35534
+Precision=0.598  Recall=0.594  F1=0.596
+
+--- Atom-level ---
+TP=93918 FP=30912 FN=33554
+Precision=0.752  Recall=0.737  F1=0.744
+
+--- Forming-only pair endpoints ---
+TP=19749 FP=19458 FN=20508
+Precision=0.504  Recall=0.491  F1=0.497
+
+--- Breaking-only pair endpoints ---
+TP=32259 FP=15521 FN=15053
+Precision=0.675  Recall=0.682  F1=0.678
+
+--- Bond-order-labelled pairs (endpoint + 'X -> Y') ---
+Strict (NaN distinct from 0):
+  TP=50653 FP=36334 FN=36916
+  Precision=0.582  Recall=0.578  F1=0.580
+Relaxed (NaN treated as 0):
+  TP=51888 FP=35099 FN=35681
+  Precision=0.597  Recall=0.593  F1=0.595
+
+--- Transition label correctness (matched endpoints only) ---
+Correct labels on matched pairs: 50653
+Relaxed (NaN treated as 0):    51888
+
+--- σ-toggle adherence (predicted) ---
+missing_label=0  bad_label=0  non_sigma=1
+
+--- Timing ---
+Total wall time: 9324.76 s (155.41 min)
+Tokenization time: 1.61 s (0.03 min)
+Inference (generate) time: 9321.28 s (155.35 min)
+Avg tokenization time per example: 0.0000 s
+Avg generation time per example: 0.2436 s
+Throughput: 92.35 generated tokens/s
+Examples per second: 4.11
+

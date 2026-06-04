@@ -1,0 +1,38 @@
+#!/bin/bash
+#SBATCH -A bsavoie    # REPLACE with your actual allocation name
+#SBATCH -p a10
+#SBATCH -q standby
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --gpus-per-node=1          # Request 1 H100 GPU
+#SBATCH --cpus-per-task=8         # Proportional cores (112 cores / 8 GPUs = 14)
+#SBATCH --job-name=GXXX-RUN-PART-R1
+#SBATCH --output=GXXX-RUN-PART-R1.out
+#SBATCH --error=GXXX-RUN-PART-R1.err
+#SBATCH --mem=20G
+#SBATCH -t 4:00:00
+
+module load anaconda/2024.10-py312
+conda activate /scratch/gilbreth/li1724/lora_unsloth_clean
+
+MODE=MODETYPE
+
+echo "Starting job on `hostname` at `date`"
+
+# Set your main model/download cache (what you already did)
+export HF_HOME="/scratch/gilbreth/li1724/HuggingFace-home/"
+
+# **Set the datasets processing cache location (the fix)**
+export HF_DATASETS_CACHE="/scratch/gilbreth/li1724/HuggingFace-home/datasets/"
+
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+
+data_path=/scratch/gilbreth/li1724/ReactiveSite/tmQM/R1-data/
+
+export MAX_SEQ_LEN=1152
+export ADAPTER_DIR=$data_path/models/XXX/q2.5-3b-xxx/final/
+
+jsonl_path=/scratch/gilbreth/li1724/ReactiveSite/All-GoldDIGR/JSONL/
+
+python batch_predict.py -i $jsonl_path/input/golddigr_PART.jsonl -o $jsonl_path/output/fix/XXX-PART-RUN-GOLD-R1-predictions.jsonl --mode $MODE --batch-size 32 --temperature TEMPVAL
+

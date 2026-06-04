@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+env/
+
+# OS / editor
+.DS_Store
+*.swp
+
+# Large data / model artifacts (release these via Zenodo/HF, not git)
+*.pth
+*.safetensors
+*.h5
+*.tar
+*.tar.gz
+# NOTE: small example .jsonl/.out/.csv are intentionally committed (see Scripts/Part*/).

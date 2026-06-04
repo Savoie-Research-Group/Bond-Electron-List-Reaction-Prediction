@@ -1,0 +1,1000 @@
+  107  vi results_cross_negative-hashed-novel-simplified.jsonl
+  108  cat GoldDIGR-filtered_positive-no_at_sign.jsonl results_cross_negative-hashed-novel-simplified.jsonl > GoldDIGR-R1-Enum-all-rxn-wlhash.jsonl
+  109  vi GoldDIGR-R1-Enum-all-rxn-wlhash.jsonl
+  110  scp -i ~/ssh-keys/ndcrcfe01_bell-openssh.ppk GoldDIGR-R1-Enum-all-rxn-wlhash.jsonl li1724@bell.rcac.purdue.edu:/scratch/bell/li1724/All-biblatex/
+  111  scp -i ~/ssh-keys/ndcrcfe01_bell-openssh.ppk li1724@bell.rcac.purdue.edu:/scratch/bell/li1724/All-biblatex/GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl .
+  112  ls
+  113  ls -lt
+  114  cp GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl ~/Knowledge-Graph/
+  115  vi ~/last_path 
+  116  ls
+  117  python ~/metal_ligand_pkg_clean/06_check_duplicates_fast.py GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl
+  118  ls
+  119  rm GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl GoldDIGR-R1-Enum-all-rxn-wlhash.jsonl
+  120  rm results_cross_negative-hashed-novel.jsonl
+  121  rm results_cross_negative-hashed-novel-simplified.jsonl
+  122  rm duplicate_multi_paper_hits.csv
+  123  ls
+  124  rm results_cross_negative-hashed-duplicate.jsonl
+  125  rm results_cross_negative-hashed-novel_filtered.jsonl
+  126  ls
+  127  python add_reaction_hash.py results_cross_negative.jsonl -o results_cross_negative-hashed.jsonl
+  128  python ~/metal_ligand_pkg_clean/add_reaction_hash.py results_cross_negative.jsonl -o results_cross_negative-hashed.jsonl
+  129  vi ~/last_path 
+  130  python ~/metal_ligand_pkg_clean/filter_by_hash.py results_cross_negative-hashed.jsonl --exclude /groups/bsavoie2/zli43/Charge-Multiplicity-Sampling/filter/COMBINED.molecular_shards/filtered_positive.jsonl --wl-hash -o results_cross_negative-hashed-novel.jsonl --removed results_cross_negative-hashed-duplicate.jsonl
+  131  vi results_cross_negative-hashed-novel.jsonl
+  132  python ~/metal_ligand_pkg_clean/filter_reactions.py results_cross_negative-hashed-novel.jsonl --max-pairs 4 --require-irc-barrier
+  133  ls
+  134  python simplify_format_jsonl.py results_cross_negative-hashed-novel_filtered.jsonl results_cross_negative-hashed-novel_filtered-simplified.jsonl
+  135  ls
+  136  vi results_cross_negative-hashed-novel_filtered-simplified.jsonl 
+  137  ls
+  138  cat GoldDIGR-filtered_positive-no_at_sign.jsonl results_cross_negative-hashed-novel_filtered-simplified.jsonl > GoldDIGR-R1-Enum-all-rxn-wlhash.jsonl
+  139  scp -i ~/ssh-keys/ndcrcfe01_bell-openssh.ppk GoldDIGR-R1-Enum-all-rxn-wlhash.jsonl li1724@bell.rcac.purdue.edu:/scratch/bell/li1724/All-biblatex/
+  140  scp -i ~/ssh-keys/ndcrcfe01_bell-openssh.ppk li1724@bell.rcac.purdue.edu:/scratch/bell/li1724/All-biblatex/GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl .
+  141  cp GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl ~/Knowledge-Graph/
+  142  python ~/metal_ligand_pkg_clean/06_check_duplicates_fast.py GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl
+  143  ls
+  144  vi results_cross_negative-hashed-novel_filtered-simplified.jsonl 
+  145  diff GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl ~/Knowledge-Graph/
+  146  ls
+  147  rm -f duplicate_multi_paper_hits.csv
+  148  rm -f duplicate_multi_paper_hits.csv.progress
+  149  rm duplicate_multi_paper_hits.csv.progress
+  150  python ~/metal_ligand_pkg_clean/06_check_duplicates_fast.py GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl
+  151  # Where are you running from?
+  152  pwd
+  153  # Find any leftover cache files
+  154  find . -name "duplicate_multi_paper_hits*" -ls
+  155  find ~/Knowledge-Graph -name "duplicate_multi_paper_hits*" -ls
+  156  rm -f /groups/bsavoie2/GoldDIGR-Enumeration/GoldDIGR-R1-Rxns/duplicate_multi_paper_hits.csv
+  157  rm -f /groups/bsavoie2/GoldDIGR-Enumeration/GoldDIGR-R1-Rxns/duplicate_multi_paper_hits.csv.progress
+  158  python ~/metal_ligand_pkg_clean/06_check_duplicates_fast.py GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl
+  159  exit
+  160  cd /groups/bsavoie2
+  161  cd GoldDIGR-Enumeration/
+  162  ls
+  163  cd GoldDIGR-R1-Rxns/
+  164  conda activate classy-yarp
+  165  ls
+  166  python ~/metal_ligand_pkg_clean/06_check_duplicates_fast.py GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl
+  167  rm -f /groups/bsavoie2/GoldDIGR-Enumeration/GoldDIGR-R1-Rxns/duplicate_multi_paper_hits.csv
+  168  rm -f /groups/bsavoie2/GoldDIGR-Enumeration/GoldDIGR-R1-Rxns/duplicate_multi_paper_hits.csv.progress
+  169  python ~/metal_ligand_pkg_clean/06_check_duplicates_fast.py GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl
+  170  exit
+  171  cd /groups/bsavoie2/
+  172  ls
+  173  cd GoldDIGR-Enumeration/
+  174  ls
+  175  cd GoldDIGR-R1-Rxns/
+  176  ls
+  177  conda activate classy-yarp
+  178  export NEO4J_PASSWORD=123456789
+  179  rm -f /groups/bsavoie2/GoldDIGR-Enumeration/GoldDIGR-R1-Rxns/duplicate_multi_paper_hits.csv
+  180  rm -f /groups/bsavoie2/GoldDIGR-Enumeration/GoldDIGR-R1-Rxns/duplicate_multi_paper_hits.csv.progress
+  181  python ~/metal_ligand_pkg_clean/06_check_duplicates_fast.py ~/Knowledge-Graph/GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl
+  182  export NEO4J_PASSWORD=123456789
+  183  python ~/metal_ligand_pkg_clean/06_check_duplicates_fast.py ~/Knowledge-Graph/GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl
+  184  exitr
+  185  exit
+  186  cd ~/Knowledge-Graph
+  187  module load java/25.0.1
+  188  conda activate classy-yarp
+  189  export PATH=~/neo4j-community-2025.09.0/bin:${PATH}
+  190  export JAVA_OPTS="-XX:ParallelGCThreads=4 -Xss512k -Xmx8g --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --enable-native-access=ALL-UNNAMED"
+  191  vi ~/neo4j-community-2025.09.0/conf/neo4j.conf 
+  192  rm -f ~/neo4j-community-2025.09.0/data/databases/store_lock
+  193  rm -f ~/neo4j-community-2025.09.0/data/databases/neo4j/database_lock
+  194  neo4j console
+  195  find ~/neo4j-community-2025.09.0/data/ -name "*lock*" -exec rm -f {} \;
+  196  find ~/neo4j-community-2025.09.0/data/ -name "*.lock" -exec rm -f {} \;
+  197  ps aux | grep neo4j | grep -v grep
+  198  neo4j console
+  199  # Move data to scratch (persists across sessions on your cluster)
+  200  mkdir -p /scratch/bell/li1724/neo4j-data
+  201  # Copy your existing imported data there
+  202  cp -r ~/neo4j-community-2025.09.0/data/* /scratch/bell/li1724/neo4j-data/
+  203  vi ~/neo4j-community-2025.09.0/conf/neo4j.conf
+  204  cd /scratch/bell/li1724/neo4j-data
+  205  ls
+  206  pwd
+  207  cd -
+  208  ls
+  209  mkdir ~/neo4j-data/
+  210  cd ~/neo4j-data/
+  211  pwd
+  212  cd -
+  213  ls
+  214  vi ~/neo4j-community-2025.09.0/conf/neo4j.conf 
+  215  find ~/neo4j-community-2025.09.0/data/ -name "*lock*" -exec rm -f {} \;
+  216  find ~/neo4j-community-2025.09.0/data/ -name "*.lock" -exec rm -f {} \;
+  217  neo4j console
+  218  neo4j stop
+  219  neo4j start
+  220  export NEO4J_PASSWORD=123456789
+  221  cypher-shell -u neo4j -p 123456789
+  222  export NEO4J_PASSWORD=123456789
+  223  cypher-shell -u neo4j -p 123456789
+  224  module load java/25.0.1
+  225  cypher-shell -u neo4j -p 123456789
+  226  cypher-shell -u neo4j
+  227  export NEO4J_PASSWORD=123456789
+  228  neo4j stop
+  229  neo4j-admin dbms set-initial-password 123456789
+  230  neo4j start
+  231  cypher-shell -u neo4j -p 123456789
+  232  neo4j stop
+  233  rm -rf ~/neo4j-data/databases/neo4j
+  234  ls
+  235  neo4j-admin database import full     --overwrite-destination=true     --skip-bad-relationships=true     --skip-duplicate-nodes=true     --multiline-fields=true     --threads=4     --nodes=Molecule=./neo4j_csv/molecules.csv     --nodes=Reaction=./neo4j_csv/reactions.csv     --nodes=Paper=./neo4j_csv/papers.csv     --nodes=Report=./neo4j_csv/reports.csv     --relationships=./neo4j_csv/is_reactant.csv     --relationships=./neo4j_csv/yields.csv     --relationships=./neo4j_csv/has_report.csv     --relationships=./neo4j_csv/reported_in.csv
+  236  neo4j start
+  237  sleep 15
+  238  cypher-shell -u neo4j -p 123456789
+  239  neo4j stop
+  240  ls
+  241  rm -r neo4j_csv/
+  242  ls
+  243  rm import.report 
+  244  ls
+  245  rm example-bib-wlhash.jsonl 
+  246  ls
+  247  rm -r backup/
+  248  ls
+  249  python 01_jsonl_to_csv.py GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl ./neo4j_csv/
+  250  rm -rf ~/neo4j-data/databases/neo4j
+  251  neo4j-admin database import full     --overwrite-destination=true     --skip-bad-relationships=true     --skip-duplicate-nodes=true     --multiline-fields=true     --threads=4     --nodes=Molecule=./neo4j_csv/molecules.csv     --nodes=Reaction=./neo4j_csv/reactions.csv     --nodes=Paper=./neo4j_csv/papers.csv     --nodes=Report=./neo4j_csv/reports.csv     --relationships=./neo4j_csv/is_reactant.csv     --relationships=./neo4j_csv/yields.csv     --relationships=./neo4j_csv/has_report.csv     --relationships=./neo4j_csv/reported_in.csv
+  252  neo4j start
+  253  sleep 15
+  254  neo4j start
+  255  neo4j stop
+  256  export NEO4J_PASSWORD=123456789
+  257  neo4j stop
+  258  neo4j start
+  259  cypher-shell -u neo4j -p 123456789
+  260  neo4j stop
+  261  ls
+  262  rm -r import.report  neo4j_csv/
+  263  ls
+  264  ls -lt
+  265  ls
+  266  neo4j-admin database import full     --overwrite-destination=true     --skip-bad-relationships=true     --skip-duplicate-nodes=true     --multiline-fields=true     --threads=4     --nodes=Molecule=./neo4j_csv/molecules.csv     --nodes=Reaction=./neo4j_csv/reactions.csv     --nodes=Paper=./neo4j_csv/papers.csv     --nodes=Report=./neo4j_csv/reports.csv     --relationships=./neo4j_csv/is_reactant.csv     --relationships=./neo4j_csv/yields.csv     --relationships=./neo4j_csv/has_report.csv     --relationships=./neo4j_csv/reported_in.csv
+  267  ls
+  268  neo4j-admin database import full     --overwrite-destination=true     --skip-bad-relationships=true     --skip-duplicate-nodes=true     --multiline-fields=true     --threads=4     --nodes=Molecule=./neo4j_csv/molecules.csv     --nodes=Reaction=./neo4j_csv/reactions.csv     --nodes=Paper=./neo4j_csv/papers.csv     --nodes=Report=./neo4j_csv/reports.csv     --relationships=./neo4j_csv/is_reactant.csv     --relationships=./neo4j_csv/yields.csv     --relationships=./neo4j_csv/has_report.csv     --relationships=./neo4j_csv/reported_in.csv
+  269  rm -rf ~/neo4j-data/databases/neo4j
+  270  python 01_jsonl_to_csv.py GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl ./neo4j_csv/
+  271  neo4j-admin database import full     --overwrite-destination=true     --skip-bad-relationships=true     --skip-duplicate-nodes=true     --multiline-fields=true     --threads=4     --nodes=Molecule=./neo4j_csv/molecules.csv     --nodes=Reaction=./neo4j_csv/reactions.csv     --nodes=Paper=./neo4j_csv/papers.csv     --nodes=Report=./neo4j_csv/reports.csv     --relationships=./neo4j_csv/is_reactant.csv     --relationships=./neo4j_csv/yields.csv     --relationships=./neo4j_csv/has_report.csv     --relationships=./neo4j_csv/reported_in.csv
+  272  export NEO4J_PASSWORD=123456789
+  273  neo4j start
+  274  sleep 15
+  275  cypher-shell -u neo4j -p 123456789
+  276  python ~/metal_ligand_pkg_clean/06_check_duplicates_fast-new.py GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl 
+  277  tmux 
+  278  tmux ls
+  279  tmux attach -t 0
+  280  cypher-shell -u neo4j -p 123456789
+  281  ls
+  282  cypher-shell -u neo4j -p 123456789 --format plain "
+  283  MATCH (m:Molecule)-[:IS_REACTANT|YIELDS]-(:Reaction)-[:HAS_REPORT]->(:Report)-[:REPORTED_IN]->(p:Paper)
+  284  WITH m.wl_hash AS wl_hash, collect(DISTINCT p.doi) AS papers
+  285  WHERE size(papers) > 1
+  286  RETURN wl_hash, size(papers) AS num_papers, papers
+  287  ORDER BY num_papers DESC
+  288  " | sed 's/\t/,/g' > multi_paper_molecules-plain.csv
+  289  vi multi_paper_molecules-plain.csv 
+  290  cypher-shell -u neo4j -p 123456789
+  291  neo4j stop
+  292  neo4j start
+  293  cypher-shell -u neo4j -p 123456789
+  294  # Set desired depth
+  295  N=6
+  296  # Generate and run the query
+  297  python3 -c "
+  298  n = $N
+  299  mols = ['m'+str(i) for i in range(n+1)]
+  300  match = '('+mols[0]+':Molecule)'
+  301  for i in range(n):
+  302      match += f'-[:IS_REACTANT]->(:Reaction)-[:YIELDS]->({mols[i+1]}:Molecule)'
+  303  pairs = ' AND '.join([f'{mols[i]} <> {mols[j]}' for i in range(n+1) for j in range(i+1, n+1)])
+  304  ret = ', '.join([f'{m}.wl_hash' for m in mols])
+  305  print(f'MATCH {match} WHERE {pairs} RETURN DISTINCT {ret} LIMIT 5;')
+  306  " | cypher-shell -u neo4j -p 123456789 --format plain
+  307  N=8
+  308  python3 -c "
+  309  n = $N
+  310  mols = ['m'+str(i) for i in range(n+1)]
+  311  match = '('+mols[0]+':Molecule)'
+  312  for i in range(n):
+  313      match += f'-[:IS_REACTANT]->(:Reaction)-[:YIELDS]->({mols[i+1]}:Molecule)'
+  314  pairs = ' AND '.join([f'{mols[i]} <> {mols[j]}' for i in range(n+1) for j in range(i+1, n+1)])
+  315  ret = ', '.join([f'{m}.wl_hash' for m in mols])
+  316  print(f'MATCH {match} WHERE {pairs} RETURN DISTINCT {ret} LIMIT 5;')
+  317  " | cypher-shell -u neo4j -p 123456789 --format plain
+  318  python3 -c "
+  319  n = $N
+  320  mols = ['m'+str(i) for i in range(n+1)]
+  321  match = '('+mols[0]+':Molecule)'
+  322  for i in range(n):
+  323      match += f'-[:IS_REACTANT]->(:Reaction)-[:YIELDS]->({mols[i+1]}:Molecule)'
+  324  pairs = ' AND '.join([f'{mols[i]} <> {mols[j]}' for i in range(n+1) for j in range(i+1, n+1)])
+  325  ret = ', '.join([f'{m}.wl_hash' for m in mols])
+  326  print(f'MATCH {match} WHERE {pairs} RETURN DISTINCT {ret} LIMIT 1;')
+  327  " | cypher-shell -u neo4j -p 123456789 --format plain
+  328  N=7
+  329  python3 -c "
+  330  n = $N
+  331  mols = ['m'+str(i) for i in range(n+1)]
+  332  match = '('+mols[0]+':Molecule)'
+  333  for i in range(n):
+  334      match += f'-[:IS_REACTANT]->(:Reaction)-[:YIELDS]->({mols[i+1]}:Molecule)'
+  335  pairs = ' AND '.join([f'{mols[i]} <> {mols[j]}' for i in range(n+1) for j in range(i+1, n+1)])
+  336  ret = ', '.join([f'{m}.wl_hash' for m in mols])
+  337  print(f'MATCH {match} WHERE {pairs} RETURN DISTINCT {ret} LIMIT 1;')
+  338  " | cypher-shell -u neo4j -p 123456789 --format plain
+  339  neo4j stop; neo4j start
+  340  N=7
+  341  python3 -c "
+  342  n = $N
+  343  mols = ['m'+str(i) for i in range(n+1)]
+  344  match = '('+mols[0]+':Molecule)'
+  345  for i in range(n):
+  346      match += f'-[:IS_REACTANT]->(:Reaction)-[:YIELDS]->({mols[i+1]}:Molecule)'
+  347  pairs = ' AND '.join([f'{mols[i]} <> {mols[j]}' for i in range(n+1) for j in range(i+1, n+1)])
+  348  ret = ', '.join([f'{m}.wl_hash' for m in mols])
+  349  print(f'MATCH {match} WHERE {pairs} RETURN DISTINCT {ret} LIMIT 1;')
+  350  " | cypher-shell -u neo4j -p 123456789 --format plain
+  351  N=9
+  352  python3 -c "
+  353  n = $N
+  354  mols = ['m'+str(i) for i in range(n+1)]
+  355  match = '('+mols[0]+':Molecule)'
+  356  for i in range(n):
+  357      match += f'-[:IS_REACTANT]->(:Reaction)-[:YIELDS]->({mols[i+1]}:Molecule)'
+  358  pairs = ' AND '.join([f'{mols[i]} <> {mols[j]}' for i in range(n+1) for j in range(i+1, n+1)])
+  359  ret = ', '.join([f'{m}.wl_hash' for m in mols])
+  360  print(f'MATCH {match} WHERE {pairs} RETURN DISTINCT {ret} LIMIT 1;')
+  361  " | cypher-shell -u neo4j -p 123456789 --format plain
+  362  neo4j stop; neo4j start
+  363  N=9
+  364  python3 -c "
+  365  n = $N
+  366  mols = ['m'+str(i) for i in range(n+1)]
+  367  match = '('+mols[0]+':Molecule)'
+  368  for i in range(n):
+  369      match += f'-[:IS_REACTANT]->(:Reaction)-[:YIELDS]->({mols[i+1]}:Molecule)'
+  370  pairs = ' AND '.join([f'{mols[i]} <> {mols[j]}' for i in range(n+1) for j in range(i+1, n+1)])
+  371  ret = ', '.join([f'{m}.wl_hash' for m in mols])
+  372  print(f'MATCH {match} WHERE {pairs} RETURN DISTINCT {ret} LIMIT 1;')
+  373  " | cypher-shell -u neo4j -p 123456789 --format plain
+  374  N=8
+  375  python3 -c "
+  376  n = $N
+  377  mols = ['m'+str(i) for i in range(n+1)]
+  378  match = '('+mols[0]+':Molecule)'
+  379  for i in range(n):
+  380      match += f'-[:IS_REACTANT]->(:Reaction)-[:YIELDS]->({mols[i+1]}:Molecule)'
+  381  pairs = ' AND '.join([f'{mols[i]} <> {mols[j]}' for i in range(n+1) for j in range(i+1, n+1)])
+  382  ret = ', '.join([f'{m}.wl_hash' for m in mols])
+  383  print(f'MATCH {match} WHERE {pairs} RETURN DISTINCT {ret} LIMIT 1;')
+  384  " | cypher-shell -u neo4j -p 123456789 --format plain
+  385  neo4j stop; neo4j start
+  386  N=8
+  387  python3 -c "
+  388  n = $N
+  389  mols = ['m'+str(i) for i in range(n+1)]
+  390  match = '('+mols[0]+':Molecule)'
+  391  for i in range(n):
+  392      match += f'-[:IS_REACTANT]->(:Reaction)-[:YIELDS]->({mols[i+1]}:Molecule)'
+  393  pairs = ' AND '.join([f'{mols[i]} <> {mols[j]}' for i in range(n+1) for j in range(i+1, n+1)])
+  394  ret = ', '.join([f'{m}.wl_hash' for m in mols])
+  395  print(f'MATCH {match} WHERE {pairs} RETURN DISTINCT {ret} LIMIT 1;')
+  396  " | cypher-shell -u neo4j -p 123456789 --format plain
+  397  python3 -c "
+  398  n = $N
+  399  mols = ['m'+str(i) for i in range(n+1)]
+  400  match = '('+mols[0]+':Molecule)'
+  401  for i in range(n):
+  402      match += f'-[:IS_REACTANT]->(:Reaction)-[:YIELDS]->({mols[i+1]}:Molecule)'
+  403  pairs = ' AND '.join([f'{mols[i]} <> {mols[j]}' for i in range(n+1) for j in range(i+1, n+1)])
+  404  ret = ', '.join([f'{m}.wl_hash' for m in mols])
+  405  print(f'MATCH {match} WHERE {pairs} RETURN DISTINCT {ret} LIMIT 1;')
+  406  " | cypher-shell -u neo4j -p 123456789 --format plain
+  407  cypher-shell -u neo4j -p 123456789
+  408  exit
+  409  conda activate classy-yarp
+  410  ls
+  411  python ~/metal_ligand_pkg_clean/06_check_duplicates_fast.py GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl
+  412  cp ~/metal_ligand_pkg_clean/backup/06_check_duplicates_fast.py ~/metal_ligand_pkg_clean/
+  413  python ~/metal_ligand_pkg_clean/06_check_duplicates_fast.py GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl
+  414  qlogin -l h_vmem=64G -pe smp 8 -l h_rt=8:00:00
+  415  export NEO4J_PASSWORD=123456789
+  416  cypher-shell -u neo4j -p 123456789
+  417  qstat -u zli43
+  418  qlogin -l h_vmem=64G -pe smp 8 -l h_rt=8:00:00
+  419  qlogin -l h_vmem=128G -pe smp 8 -l h_rt=8:00:00
+  420  cd /groups/bsavoie2/GoldDIGR-Enumeration/GoldDIGR-R1-Rxns
+  421  ls
+  422  vi results_cross_negative-hashed-novel-simplified.jsonl
+  423  ls
+  424  vi tmux ls
+  425  tmux ls
+  426  tmux attach -t 10
+  427  vi results_cross_negative-hashed-novel-simplified.jsonl
+  428  tmux attach -t 10
+  429  ls
+  430  vi ~/last_path 
+  431  df -h .
+  432  vi ~/last_path 
+  433  cd /groups/bsavoie2/GoldDIGR-DFT-SinglePoint/
+  434  ls
+  435  mkdir Zhao-Calcs
+  436  cd Zhao-Calcs/
+  437  ls
+  438  scp -i ~/id_rsa zhao.li@ap40.uw.osg-htc.org:/ospool/uw-shared/projects/ND_Savoie/GoldDIGR-DFT-SinglePoint/6-Calculations/*negishi*-opt.tar.gz . 
+  439  ls
+  440  scp -i ~/id_rsa zhao.li@ap40.uw.osg-htc.org:/ospool/uw-shared/projects/ND_Savoie/GoldDIGR-DFT-SinglePoint/DFT*zip . 
+  441  ls
+  442  unzip DFT-Energy-Workflow-Automated.zip 
+  443  ls
+  444  qstat -u zli43
+  445  ls
+  446  diff run_orca_wbo.sh /groups/bsavoie2/zli43/DFT/Job/RSC-Bell/
+  447  cp /groups/bsavoie2/zli43/DFT/Job/RSC-Bell/run_wrapper.sh .
+  448  vi batch_job.submit 
+  449  vi start.sh 
+  450  ls
+  451  vi batch_job.submit 
+  452  ./start.sh 
+  453  tmux ls
+  454  ls
+  455  vi batch_job.submit 
+  456  ls
+  457  vi job_1.txt 
+  458  vi test.txt
+  459  condor_submit batch_job.submit input_list=test.txt
+  460  condor_q
+  461  condor_ssh_to_job  258.0
+  462  ls
+  463  vi monitor_
+  464  vi monitor_submit.sh 
+  465  mv test.txt submitted_batches/
+  466  tmux ls
+  467  condor_q
+  468  condor_submit batch_job.submit input_list=job_1.txt
+  469  mv job_1.txt submitted_batches/
+  470  condor_q
+  471  ks
+  472  l
+  473  ls
+  474  cd results/
+  475  condor_q
+  476  find . -type f -name '*.tar.gz' -print
+  477  mkdir test
+  478  cp ./gathered_inputs-need_negishi_aa-opt/CellPress/All-XYZ/1416/Possible-TS-XYZ/TS_nadh_alw2_pyr_r2_d_b_8_blocks/01_block_01_0_1_results.tar.gz test/
+  479  cd test/
+  480  ls
+  481  tar -xzf 01_block_01_0_1_results.tar.gz 
+  482  ls
+  483  vi status.json 
+  484  cd ../../
+  485  ls
+  486  condor_q
+  487  ls
+  488  vi start.sh 
+  489  tmux new-session -d -s submit "./monitor_submit.sh"
+  490  tmux ls
+  491  tmux attach -t submit
+  492  condor_q
+  493  pwd
+  494  vi ~/last_path 
+  495  cd -
+  496  vi ~/last_path 
+  497  cd /groups/bsavoie2/GoldDIGR-Enumeration/GoldDIGR-R1-Rxns
+  498  ls
+  499  vi ~/last_path 
+  500  watch -n0.5 qstat -u zli43
+  501  vi ~/last_path 
+  502  ls
+  503  vi GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl
+  504  conda activate classy-yarp
+  505  rm duplicate_multi_paper_hits.csv
+  506  tmux ls
+  507  tmux attach -t 10
+  508  ssh crcfe02
+  509  python ~/metal_ligand_pkg_clean/06_check_duplicates_fast.py ~/Knowledge-Graph/GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl 
+  510  vi ~/last_path 
+  511  export NEO4J_PASSWORD=123456789
+  512  python ~/metal_ligand_pkg_clean/06_check_duplicates_fast.py ~/Knowledge-Graph/GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl 
+  513  ssh crcfe02
+  514  rm duplicate_multi_paper_hits.csv
+  515  python ~/metal_ligand_pkg_clean/06_check_duplicates_fast.py ~/Knowledge-Graph/GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl 
+  516   cd /groups/bsavoie2/GoldDIGR-Enumeration/GoldDIGR-R1-Rxns/
+  517  rm -f duplicate_multi_paper_hits.csv duplicate_multi_paper_hits.csv.progress
+  518  python ~/metal_ligand_pkg_clean/06_check_duplicates_fast.py GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl
+  519  vi duplicate_multi_paper_hits.csv 
+  520  vi ~/metal_ligand_pkg_clean/06_check_duplicates_fast.py 
+  521  grep "c216026da1af4409" GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl
+  522  grep "c216026da1af4409" GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl > c216026da1af4409.jsonl
+  523  vi c216026da1af4409.jsonl 
+  524  jq -r '.doi | select(. != null)' c216026da1af4409.jsonl | sort -u
+  525  jq -r '.doi | select(. != null)' c216026da1af4409.jsonl | sort -u | wc -l
+  526  ls
+  527  rm *.csv *csv*
+  528  python ~/metal_ligand_pkg_clean/06_check_duplicates_fast.py GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl
+  529  ls
+  530  vi c216026da1af4409.jsonl 
+  531  grep "c216026da1af4409" GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl > c216026da1af4409.jsonl
+  532  jq -r '.doi | select(. != null)' c216026da1af4409.jsonl | sort -u
+  533  vi c216026da1af4409.jsonl 
+  534  ls -la /groups/bsavoie2/GoldDIGR-Enumeration/GoldDIGR-R1-Rxns/duplicate_multi_paper_hits*
+  535  echo '{"reactant_wl_hash": "c216026da1af4409", "product_wl_hash": "dummy"}' > /tmp/test_one.jsonl
+  536  python ~/metal_ligand_pkg_clean/06_check_duplicates_fast.py /tmp/test_one.jsonl /tmp/test_result.csv
+  537  cat /tmp/test_result.csv
+  538  rm *.csv *csv*
+  539  python ~/metal_ligand_pkg_clean/06_check_duplicates_fast.py /tmp/test_one.jsonl /tmp/test_result.csv
+  540  cp ~/metal_ligand_pkg_clean/06_check_duplicates_fast.py ~/metal_ligand_pkg_clean/backup/
+  541  rm *.csv *csv*
+  542  python ~/metal_ligand_pkg_clean/06_check_duplicates_fast.py GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl
+  543  vi ~/metal_ligand_pkg_clean/06_check_duplicates_fast.py 
+  544  rm *csv*
+  545  python ~/metal_ligand_pkg_clean/06_check_duplicates_fast.py GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl
+  546  rm *csv*
+  547  python ~/metal_ligand_pkg_clean/06_check_duplicates_fast-new.py GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl
+  548  grep "CALL" ~/metal_ligand_pkg_clean/06_check_duplicates_fast-new.py 
+  549  rm *csv*; python ~/metal_ligand_pkg_clean/06_check_duplicates_fast-new.py GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl
+  550  grep "CALL" ~/metal_ligand_pkg_clean/06_check_duplicates_fast-new.py 
+  551  ps aux | grep neo4j | grep -v grep
+  552  hostname
+  553  ssh d64cepyc030
+  554  ls ~/neo4j-community-2025.09.0/lib/neo4j-*.jar | head -1
+  555  cd ~/neo4j-community-2025.09.0/plugins/
+  556  ls
+  557  wget https://github.com/neo4j/apoc/releases/download/2025.09.0/apoc-2025.09.0-core.jar
+  558  cd ../
+  559  vi conf/neo4j.conf 
+  560  cd -
+  561  ls
+  562  cd /groups/bsavoie2/GoldDIGR-Enumeration/
+  563  ls
+  564  cd GoldDIGR-R1-Rxns/
+  565  ls
+  566  vi GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl 
+  567  ls
+  568  cd test/
+  569  ls
+  570  cp /groups/bsavoie2/GoldDIGR-Enumeration/Round-1-Negatives/combined/ef/Bryan_2_batch012_1313999_results.tar.gz .
+  571  tar -xzf Bryan_2_batch012_1313999_results.tar.gz
+  572  mv output/ Bryan_2_batch012_1313999_results-output
+  573  pwd
+  574  cd ../
+  575  vi GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl 
+  576  grep "85e124ee7659f338" GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl > asdasd.jsonl
+  577  vi asdasd.jsonl 
+  578  condor_q
+  579  cd /groups/bsavoie2/GoldDIGR-Enumeration/
+  580  ls
+  581  cd Round-1-Negatives/
+  582  ls
+  583  cd Bryan_SSM-IRC-bundled-2/
+  584  ls
+  585  pwd
+  586  ls
+  587  cd home/bryan.piguave/ssm_irc_workflow/results/SSM-IRC-bundled/
+  588  ls
+  589  cd ../
+  590  ls
+  591  cd ../
+  592  ls
+  593  cd ../../../../
+  594  ls
+  595  cd -
+  596  ls
+  597  cd ../../../
+  598  ls
+  599  rm -r home/
+  600  ls
+  601  cd ../Bryan_SSM-IRC-bundled
+  602  ls
+  603  cd untarred/
+  604  ls
+  605  pwd
+  606  cd ../../Bryan_SSM-IRC-bundled-2/
+  607  ls
+  608  cd batches/
+  609  ls
+  610  conda activate classy-yarp
+  611  python ~/metal_ligand_pkg_clean/batch_classify.py batch_004/ -o result-004.jsonl
+  612  clear
+  613  python ~/metal_ligand_pkg_clean/batch_classify.py batch_004/ -o result-004.jsonl
+  614  ls
+  615  vi ~/metal_ligand_pkg_clean/batch_classify.py 
+  616  clear
+  617  python ~/metal_ligand_pkg_clean/batch_classify.py batch_004/ -o result-004.jsonl
+  618  vi ~/metal_ligand_pkg_clean/batch_classify.py 
+  619  clear
+  620  python ~/metal_ligand_pkg_clean/batch_classify.py batch_004/ -o result-004.jsonl
+  621  ls
+  622  vi duplicates.jsonl 
+  623  vi result-004.jsonl 
+  624  ls
+  625  vi result-004.jsonl 
+  626  rm -r output/
+  627  vi duplicates.jsonl 
+  628  cp batch_004/1225567_results.tar.gz .
+  629  tar -xzf 1225567_results.tar.gz 
+  630  mv output/ 1225567-output
+  631  vi duplicates.jsonl 
+  632  cp batch_004/1225566_results.tar.gz .
+  633  tar -xzf 1225566_results.tar.gz 
+  634  mv output/ 1225566-output
+  635  ls
+  636  vi 1225566-output/workflow_status.json 
+  637  diff 1225566-output/workflow_status.json 1225567-output/
+  638  ls
+  639  rm duplicates.jsonl result-004.jsonl 
+  640  clear
+  641  ls
+  642  rm -r 1225*
+  643  ls
+  644  python ~/metal_ligand_pkg_clean/batch_classify.py batch_004/ -o result-004.jsonl
+  645  rm result-004.jsonl 
+  646  rm duplicates.jsonl 
+  647  ls
+  648  vi ~/metal_ligand_pkg_clean/batch_classify.py 
+  649  clear
+  650  python ~/metal_ligand_pkg_clean/batch_classify.py batch_004/ -o result-004.jsonl
+  651  ls
+  652  vi result-004.jsonl 
+  653  clear
+  654  ls
+  655  rm *.jsonl
+  656  ls
+  657  python ~/metal_ligand_pkg_clean/batch_classify.py batch_004/ -o result-004.jsonl
+  658  rm *.jsonl
+  659  vi ~/metal_ligand_pkg_clean/batch_classify.py 
+  660  clear
+  661  python ~/metal_ligand_pkg_clean/batch_classify.py batch_004/ -o result-004.jsonl
+  662  ls
+  663  vi result-004.jsonl 
+  664  ls
+  665  cd ../
+  666  ls
+  667  cd ../
+  668  ls
+  669  vi submit_thorough_cross_dup_check_3folders.sh 
+  670  condor_q
+  671  tmux ls
+  672  vi ~/last_path 
+  673  cd /groups/bsavoie2/GoldDIGR-DFT-SinglePoint/Zhao-Calcs/
+  674  ls
+  675  ks
+  676  ls
+  677  df -h .
+  678  vi start.sh 
+  679  ls *.txt
+  680  ls
+  681  ls *.log
+  682  tmux new-session -d -s submit "./monitor_submit.sh"
+  683  tmux new-session -d -s health "./monitor_health.sh"
+  684  tmux ls
+  685  condor_q
+  686  tmux ls
+  687  tmux attach -t health
+  688  condor_q
+  689  ls
+  690  vi ~/last_path 
+  691  cd Knowledge-Graph/
+  692  ls
+  693  vi GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl 
+  694  ls
+  695  mkdir inspection
+  696  cd inspection/
+  697  ls
+  698  cp /groups/bsavoie2/GoldDIGR-Enumeration/Round-1-Cross/combined/00/199934_results.tar.gz .
+  699  ls
+  700  tar -xzf 199934_results.tar.gz 
+  701  ls
+  702  pwd
+  703  mv output/ 199934_results-output
+  704  pwd
+  705  vi ../GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl 
+  706  cp /groups/bsavoie2/GoldDIGR-Enumeration/Round-1-Cross/combined/01/162460_results.tar.gz .
+  707  ls
+  708  tar -xzf 162460_results.tar.gz
+  709  mv output/ 162460_results-output
+  710  vi ../GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl 
+  711  ls
+  712  mdkir 2395ec025b90dad0
+  713  mkdir 2395ec025b90dad0
+  714  cd 2395ec025b90dad0/
+  715  l
+  716  cp /groups/bsavoie2/GoldDIGR-Enumeration/Round-1-Negatives/combined/0c/Bryan_2_batch019_1503451_results.tar.gz .
+  717  tar -xzf Bryan_2_batch019_1503451_results.tar.gz 
+  718  mv output/ Bryan_2_batch019_1503451_results-output
+  719  ls
+  720  cp /groups/bsavoie2/GoldDIGR-Enumeration/Round-1-Negatives/combined/0d/1234557_results.tar.gz .
+  721  ls
+  722  tar -xzf 1234557_results.tar.gz 
+  723  ls
+  724  mv output/ 1234557_results-output
+  725  cp /groups/bsavoie2/GoldDIGR-Enumeration/Round-1-Negatives/combined/11/Bryan_2_batch031_1549270_results.tar.gz .
+  726  tar -xzf Bryan_2_batch031_1549270_results.tar.gz 
+  727  ls
+  728  mv output/ Bryan_2_batch031_1549270_results-output
+  729  ls
+  730  cp /groups/bsavoie2/GoldDIGR-Enumeration/Round-1-Negatives/combined/16/ZhaoC_batch0010_848672_results.tar.gz .
+  731  tar -xzf ZhaoC_batch0010_848672_results.tar.gz 
+  732  mv output/ ZhaoC_batch0010_848672_results-output
+  733  ls
+  734  cd ../../
+  735  ls
+  736  vi GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl 
+  737  ls
+  738  vi GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl 
+  739  cd inspection/
+  740  ls
+  741  mkdir 185843b3f6ccdb21
+  742  cd 185843b3f6ccdb21/
+  743  ls
+  744  cp /groups/bsavoie2/GoldDIGR-Enumeration/Round-1-Negatives/combined/00/Bryan_2_batch037_1069520_results.tar.gz .
+  745  ls
+  746  tar -xzf Bryan_2_batch037_1069520_results.tar.gz 
+  747  s
+  748  ls
+  749  mv output/ Bryan_2_batch037_1069520_results-output
+  750  ls
+  751  cp /groups/bsavoie2/GoldDIGR-Enumeration/Round-1-Negatives/combined/00/ZhaoC_batch0047_730015_results.tar.gz .
+  752  ls
+  753  mtar -xzf ZhaoC_batch0047_730015_results.tar.gz 
+  754  tar -xzf ZhaoC_batch0047_730015_results.tar.gz 
+  755  mv output/ ZhaoC_batch0047_730015_results-output
+  756  ls
+  757  cp /groups/bsavoie2/GoldDIGR-Enumeration/Round-1-Negatives/combined/03/1783894_results.tar.gz .
+  758  ls
+  759  tar -xzf 1783894_results.tar.gz 
+  760  mv output/ 1783894_results-output
+  761  ls
+  762  pwd
+  763  :q
+  764  cd ../../
+  765  ls
+  766  vi GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl 
+  767  ls
+  768  cd inspection/
+  769  ls
+  770  mkdir ce3fc4590d128aa5
+  771  cp /groups/bsavoie2/GoldDIGR-Enumeration/Round-1-Negatives/combined/14/Zhao_1_batch008_443913_results.tar.gz ce3fc4590d128aa5/
+  772  cd ce3fc4590d128aa5/
+  773  ls
+  774  tar -xzf Zhao_1_batch008_443913_results.tar.gz 
+  775  ls
+  776  pwd
+  777  mv output/ Zhao_1_batch008_443913_results-output
+  778  ls
+  779  cd ../../
+  780  ls
+  781  vi GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl 
+  782  clear
+  783  vi ~/last_path 
+  784  cd /groups/bsavoie2/GoldDIGR-DFT-SinglePoint/Zhao-Calcs/
+  785  ls
+  786  cd submitted_batches/
+  787  ls
+  788  ls | wc -l
+  789  cd ../
+  790  ls
+  791  cd -
+  792  ls
+  793  cd ../
+  794  ls
+  795  cd ~/
+  796  cd Knowledge-Graph/
+  797  ls
+  798  vi multi_paper_molecules-plain.csv 
+  799  vi GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl 
+  800  vi multi_paper_molecules-plain.csv 
+  801  vi GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl 
+  802  vi multi_paper_molecules-plain.csv 
+  803  vi GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl 
+  804  vi multi_paper_molecules-plain.csv 
+  805  vi GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl 
+  806  vi multi_paper_molecules-plain.csv 
+  807  vi GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl 
+  808  vi multi_paper_molecules-plain.csv 
+  809  vi GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl 
+  810  vi multi_paper_molecules-plain.csv 
+  811  vi GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl 
+  812  vi multi_paper_molecules-plain.csv 
+  813  cd Knowledge-Graph/
+  814  ls
+  815  vi multi_paper_molecules-plain.csv 
+  816  cd inspection/
+  817  ls
+  818  cd a55
+  819  mkdir a55a573b9e55f0e5
+  820  cd a55a573b9e55f0e5/
+  821  cp /groups/bsavoie2/GoldDIGR-Enumeration/Round-1-Negatives/combined/00/ZhaoC_batch0007_823776_results.tar.gz .
+  822  ls
+  823  tar -xzf ZhaoC_batch0007_823776_results.tar.gz 
+  824  ls
+  825  mv output/ ZhaoC_batch0007_823776_results-output
+  826  cd ZhaoC_batch0007_823776_results-output/
+  827  ls
+  828  pwd
+  829  cd ../
+  830  ls
+  831  cp /groups/bsavoie2/GoldDIGR-Enumeration/Round-1-Negatives/combined/02/ZhaoC_batch0007_823440_results.tar.gz .
+  832  ls
+  833  tar -xzf ZhaoC_batch0007_823440_results.tar.gz
+  834  mv output/ ZhaoC_batch0007_823440_results-output
+  835  ls
+  836  cp /groups/bsavoie2/GoldDIGR-Enumeration/Round-1-Negatives/combined/03/2060027_results.tar.gz .
+  837  ls
+  838  tar -xzf 2060027_results.tar.gz 
+  839  mv output/ 2060027_results-output
+  840  s
+  841  pwd
+  842  cd ../../
+  843  ls
+  844  vi multi_paper_molecules-plain.csv 
+  845  vi GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl 
+  846  vi multi_paper_molecules-plain.csv 
+  847  grep "a55a573b9e55f0e5" GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl > a55a573b9e55f0e5.jsonl
+  848  vi a55a573b9e55f0e5.jsonl 
+  849  vi GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl 
+  850  ls
+  851  vi multi_paper_molecules-plain.csv 
+  852  ls
+  853  vi GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl 
+  854  pwd
+  855  ls
+  856  cd Knowledge-Graph/
+  857  ls
+  858  vi GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl 
+  859  ls
+  860  cd inspection/
+  861  l
+  862  ls
+  863  mkdir 6fb2664d82431d55-95fa5d929a8afff2
+  864  cp /groups/bsavoie2/GoldDIGR-Enumeration/Round-1-Negatives/combined/09/Zhao_1_batch013_255181_results.tar.gz 6fb2664d82431d55-95fa5d929a8afff2/
+  865  cd 6fb2664d82431d55-95fa5d929a8afff2/
+  866  ls
+  867  tar -xzf Zhao_1_batch013_255181_results.tar.gz 
+  868  ls
+  869  mv output/ Zhao_1_batch013_255181_results-output
+  870  ls
+  871  scp -i ~/id_rsa Zhao_1_batch013_255181_results.tar.gz zhao.li@ap40.uw.osg-htc.org:/home/zhao.li/
+  872  cd ../
+  873  ls
+  874  pwd
+  875  mkdir fb009fd189aff724
+  876  ls
+  877  cd fb009fd189aff724/
+  878  ls
+  879  cp /groups/bsavoie2/GoldDIGR-Enumeration/Round-1-Negatives/combined/08/ZhaoC_batch0007_824085_results.tar.gz .
+  880  ls
+  881  tar -xzf ZhaoC_batch0007_824085_results.tar.gz 
+  882  ls
+  883  mv output/ ZhaoC_batch0007_824085_results-output
+  884  ls
+  885  cp /groups/bsavoie2/GoldDIGR-Enumeration/Round-1-Negatives/combined/27/ZhaoC_batch0007_823785_results.tar.gz .
+  886  ls
+  887  tar -xzf ZhaoC_batch0007_823785_results.tar.gz 
+  888  mv output/ ZhaoC_batch0007_823785_results
+  889  cp /groups/bsavoie2/GoldDIGR-Enumeration/Round-1-Negatives/combined/34/1683102_results.tar.gz .
+  890  ls
+  891  tar -xzf 1683102_results.tar.gz 
+  892  mv output/ 1683102_results-output
+  893  ls
+  894  cp /groups/bsavoie2/GoldDIGR-Enumeration/Round-1-Negatives/combined/35/Zhao_1_batch013_255011_results.tar.gz .
+  895  tar -xzf Zhao_1_batch013_255011_results.tar.gz 
+  896  mv output/ Zhao_1_batch013_255011_results-output
+  897  ls
+  898  cp /groups/bsavoie2/GoldDIGR-Enumeration/Round-1-Negatives/combined/45/2083431_results.tar.gz .
+  899  ls
+  900  tar -xzf 2083431_results.tar.gz 
+  901  mv output/ 2083431_results-output
+  902  ls
+  903  pwd
+  904  cp /groups/bsavoie2/GoldDIGR-Enumeration/Round-1-Negatives/combined/62/2083258_results.tar.gz .
+  905  tar -xzf 2083258_results.tar.gz 
+  906  mv output/ 2083258_results-output
+  907  cp /groups/bsavoie2/GoldDIGR-Enumeration/Round-1-Negatives/combined/9e/Zhao_2_batch019_363994_results.tar.gz .
+  908  tar -xzf Zhao_2_batch019_363994_results.tar.gz 
+  909  mv output/ Zhao_2_batch019_363994_results-output
+  910  cp /groups/bsavoie2/GoldDIGR-Enumeration/Round-1-Negatives/combined/a6/Bryan_2_batch001_1287650_results.tar.gz .
+  911  tar -xzf Bryan_2_batch001_1287650_results.tar.gz 
+  912  mv output/ Bryan_2_batch001_1287650_results-output 
+  913  cp /groups/bsavoie2/GoldDIGR-Enumeration/Round-1-Negatives/combined/39/Zhao_1_batch013_255009_results.tar.gz .
+  914  ls
+  915  tar -xzf Zhao_1_batch013_255009_results.tar.gz 
+  916  mv output/ Zhao_1_batch013_255009_results-output
+  917  cp /groups/bsavoie2/GoldDIGR-Enumeration/Round-1-Negatives/combined/75/2060036_results.tar.gz .
+  918  tar -xzf 2060036_results.tar.gz 
+  919  mv output/ 2060036-output
+  920  vi ~/last_path 
+  921  cd /groups/bsavoie2/GoldDIGR-Enumeration/GoldDIGR-R1-Rxns/
+  922  ls
+  923  cd ~/Knowledge-Graph/
+  924  ls
+  925  pwd
+  926  ls
+  927  vi GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl 
+  928  ls
+  929  cd -
+  930  ls
+  931  ls *.py
+  932  ls
+  933  mkdir previous
+  934  mv results_cross_negative-hashed-novel.jsonl results_cross_negative-hashed-novel_filtered-simplified.jsonl results_cross_negative-hashed-novel_filtered.jsonl results_cross_negative-hashed.jsonl previous/
+  935  ls
+  936  mv GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl GoldDIGR-R1-Enum-all-rxn-wlhash.jsonl previous/
+  937  ls
+  938  mv results_cross_negative-hashed-duplicate.jsonl previous/
+  939  ls
+  940  mv duplicate_multi_paper_hits.csv previous/
+  941  ls
+  942  rm example.jsonl 
+  943  ls
+  944  rm c216026da1af4409.jsonl 
+  945  ls
+  946  mv GoldDIGR-filtered_positive-no_at_sign.jsonl previous/
+  947  ls
+  948  rm asdasd.jsonl 
+  949  ls
+  950  vi ~/last_path 
+  951  ls
+  952  cd ~/metal_ligand_pkg_clean/
+  953  ls
+  954  ls -lt
+  955  pwd
+  956  mv wl_hash.py filter_by_hash.py backup/
+  957  pwd
+  958  cd -
+  959  lc
+  960  ls
+  961  clear
+  962  ls
+  963  conda activate classy-yarp
+  964  cp previous/results_cross_negative-hashed.jsonl .
+  965  vi results_cross_negative-hashed.jsonl
+  966  python ~/metal_ligand_pkg_clean/filter_by_hash.py results_cross_negative-hashed.jsonl --exclude /groups/bsavoie2/zli43/Charge-Multiplicity-Sampling/filter/COMBINED.molecular_shards/filtered_positive-no_at_sign.jsonl --wl-hash --save-exclude-hashes GoldDIGR-filtered_positive-no_at_sign-wl-hash.jsonl -o results_cross_negative-hashed-novel.jsonl
+  967  vi ~/last_path 
+  968  cd /groups/bsavoie2/zli43/Charge-Multiplicity-Sampling/filter/COMBINED.molecular_shards/
+  969  ls
+  970  vi reactant_product_shards_BEL.sh 
+  971  ls
+  972  vi reactant_product_shards_BEL.sh 
+  973  vi dual_shard_00.jsonl 
+  974  vi reactant_product_shards_BEL.sh 
+  975  ls
+  976  pwd
+  977  vi ~/last_path 
+  978  cd /groups/bsavoie2/GoldDIGR-Enumeration/GoldDIGR-R1-Rxns
+  979  ls
+  980  cat GoldDIGR-filtered_positive-no_at_sign-wl-hash.jsonl | head -n 5
+  981  conda activate classy-yarp
+  982  vi ~/last_path 
+  983  cd /groups/bsavoie2/GoldDIGR-Enumeration/GoldDIGR-R1-Rxns
+  984  ls
+  985  ls -ltr
+  986  rm results_cross_negative-hashed-novel.jsonl
+  987  ls -ltr
+  988  tmux 
+  989  tmux attach -t 2
+  990  ls
+  991  tmux attach -t 2
+  992  ls
+  993  tmux attach -t 2
+  994  ls -lt
+  995  wc -l results_cross_negative-hashed-novel.jsonl 
+  996  wc -l results_cross_negative-hashed.jsonl 
+  997  condor_q
+  998  tmux ls
+  999  tmux attach -t 2
+ 1000  condor_q
+ 1001  vi ~/last_path 
+ 1002  cd /groups/bsavoie2/GoldDIGR-DFT-SinglePoint/Zhao-Calcs/
+ 1003  ls
+ 1004  scp -i ~/id_rsa zhao.li@ap40.uw.osg-htc.org:/ospool/uw-shared/projects/ND_Savoie/GoldDIGR-DFT-SinglePoint/apply* .
+ 1005  ls
+ 1006  chmod 777 apply_memory_fix.sh 
+ 1007  vi a
+ 1008  vi apply_memory_fix.sh 
+ 1009  ls
+ 1010  vi batch_job.submit 
+ 1011  vi run_orca_wbo.sh 
+ 1012  condor_qedit -constraint 'JobStatus == 1' RequestMemory 6144
+ 1013  condor_q
+ 1014  cd ..
+ 1015  ls
+ 1016  cd ../
+ 1017  ls
+ 1018  cd GoldDIGR-Enumeration/GoldDIGR-R1-Rxns/
+ 1019  ls
+ 1020  ls -lt
+ 1021  vi GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl 
+ 1022  cat GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl | head -n10 > example-subgraph-wlhash.jsonl
+ 1023  cat GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl | tail -n10 >> example-subgraph-wlhash.jsonl
+ 1024  vi example-subgraph-wlhash.jsonl 
+ 1025  pwd
+ 1026  head -n -10 GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl | tail -n +11 | shuf -n 10 >> example-subgraph-wlhash.jsonl
+ 1027  vi example-subgraph-wlhash.jsonl 
+ 1028  ls
+ 1029  pwd
+ 1030  ls
+ 1031  vi simplify_format_jsonl.py 
+ 1032  ls
+ 1033  conda activate simplify_format_jsonl.py 
+ 1034  conda activate classy-yarp
+ 1035  python simplify_format_jsonl.py results_cross_negative-hashed-novel_filtered.jsonl results_cross_negative-hashed-novel_filtered-simp.jsonl
+ 1036  clear
+ 1037  cat GoldDIGR-filtered_positive-no_at_sign-wl-hash.jsonl results_cross_negative-hashed-novel_filtered-simp.jsonl > GoldDIGR-R1-Enum-all-rxn-wlhash-simp.jsonl
+ 1038  vi GoldDIGR-R1-Enum-all-rxn-wlhash-simp.jsonl 
+ 1039  scp -i ~/ssh-keys/ndcrcfe01_bell-openssh.ppk GoldDIGR-R1-Enum-all-rxn-wlhash-simp.jsonl li1724@bell.rcac.purdue.edu:/scratch/bell/li1724/All-biblatex/
+ 1040  scp -i ~/ssh-keys/ndcrcfe01_bell-openssh.ppk li1724@bell.rcac.purdue.edu:/scratch/bell/li1724/All-biblatex/GoldDIGR-R1-Enum-all-rxn-wlhash-simp-bib.jsonl .
+ 1041  ls
+ 1042  rm GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl GoldDIGR-R1-Enum-all-rxn-wlhash.jsonl
+ 1043  cat GoldDIGR-R1-Enum-all-rxn-wlhash-simp-bib.jsonl | head -n10 > example-subgraph-wlhash.jsonl
+ 1044  cat GoldDIGR-R1-Enum-all-rxn-wlhash-simp-bib.jsonl | tail -n10 >> example-subgraph-wlhash.jsonl
+ 1045  head -n -10 GoldDIGR-R1-Enum-all-rxn-wlhash-simp-bib.jsonl | tail -n +11 | shuf -n 10 >> example-subgraph-wlhash.jsonl 
+ 1046  vi example-subgraph-wlhash.jsonl 
+ 1047  pwd
+ 1048  vi example-subgraph-wlhash.jsonl 
+ 1049  pwd
+ 1050  ls
+ 1051  vi example-subgraph-wlhash.jsonl 
+ 1052  ls
+ 1053  vi results_cross_negative-hashed-novel_filtered-simp.jsonl 
+ 1054  vi results_cross_negative-hashed-novel_filtered.jsonl 
+ 1055  vi simplify_format_jsonl.py 
+ 1056  ls
+ 1057  rm results_cross_negative-hashed-novel_filtered-simp.jsonl
+ 1058  python simplify_format_jsonl.py results_cross_negative-hashed-novel_filtered.jsonl results_cross_negative-hashed-novel_filtered-simp.jsonl
+ 1059  vi results_cross_negative-hashed-novel_filtered-simp.jsonl 
+ 1060  ls
+ 1061  vi results_cross_negative-hashed-novel.jsonl
+ 1062  vi GoldDIGR-filtered_positive-no_at_sign-wl-hash.jsonl 
+ 1063  ls
+ 1064  vi results_cross_negative-hashed-novel_filtered-simp.jsonl 
+ 1065  cat GoldDIGR-filtered_positive-no_at_sign-wl-hash.jsonl results_cross_negative-hashed-novel_filtered-simp.jsonl > GoldDIGR-R1-Enum-all-rxn-wlhash-simp.jsonl 
+ 1066  scp -i ~/ssh-keys/ndcrcfe01_bell-openssh.ppk GoldDIGR-R1-Enum-all-rxn-wlhash-simp.jsonl li1724@bell.rcac.purdue.edu:/scratch/bell/li1724/All-biblatex/
+ 1067  vi ~/last_path 
+ 1068  scp -i ~/ssh-keys/ndcrcfe01_bell-openssh.ppk li1724@bell.rcac.purdue.edu:/scratch/bell/li1724/All-biblatex/GoldDIGR-R1-Enum-all-rxn-wlhash-simp-bib.jsonl .
+ 1069  ls
+ 1070  vi GoldDIGR-R1-Enum-all-rxn-wlhash-simp-bib.jsonl 
+ 1071  rm example-subgraph-wlhash.jsonl 
+ 1072  vi ~/last_path 
+ 1073  cat GoldDIGR-R1-Enum-all-rxn-wlhash-simp-bib.jsonl | head -n10 > example-subgraph-wlhash.jsonl; cat GoldDIGR-R1-Enum-all-rxn-wlhash-simp-bib.jsonl | tail -n10 >> example-subgraph-wlhash.jsonl; head -n -10 GoldDIGR-R1-Enum-all-rxn-wlhash-simp-bib.jsonl | tail -n +11 | shuf -n 10 >> example-subgraph-wlhash.jsonl
+ 1074  vi example-subgraph-wlhash.jsonl 
+ 1075  pwd
+ 1076  vi example-subgraph-wlhash.jsonl 
+ 1077  pwd
+ 1078  condor_q
+ 1079  ls
+ 1080  vi example-subgraph-wlhash.jsonl 
+ 1081  vi simplify_format_jsonl.py 
+ 1082  vi example-subgraph-wlhash.jsonl 
+ 1083  vi GoldDIGR-R1-Enum-all-rxn-wlhash-simp-bib.jsonl 
+ 1084  cp GoldDIGR-R1-Enum-all-rxn-wlhash-simp-bib.jsonl GoldDIGR-R1-Enum-all-rxn-wlhash-simp-bib-backup.jsonl 
+ 1085  sed -i 's/P|//g' GoldDIGR-R1-Enum-all-rxn-wlhash-simp-bib.jsonl
+ 1086  rm example-subgraph-wlhash.jsonl 
+ 1087  cat GoldDIGR-R1-Enum-all-rxn-wlhash-simp-bib.jsonl | head -n10 > example-subgraph-wlhash.jsonl; cat GoldDIGR-R1-Enum-all-rxn-wlhash-simp-bib.jsonl | tail -n10 >> example-subgraph-wlhash.jsonl; head -n -10 GoldDIGR-R1-Enum-all-rxn-wlhash-simp-bib.jsonl | tail -n +11 | shuf -n 10 >> example-subgraph-wlhash.jsonl
+ 1088  condor_q
+ 1089  cd ~/Knowledge-Graph/
+ 1090  ls
+ 1091  rm GoldDIGR-R1-Enum-all-rxn-wlhash-bib.jsonl 
+ 1092  vi ~/last_path 
+ 1093  cp /groups/bsavoie2/GoldDIGR-Enumeration/GoldDIGR-R1-Rxns/GoldDIGR-R1-Enum-all-rxn-wlhash-simp-bib.jsonl .
+ 1094  ls
+ 1095  tmux ls
+ 1096  tmux attach -t 2
+ 1097  condor_q
+ 1098  tmux ls
+ 1099  tmux attach -t health
+ 1100  condor_q
+ 1101  vi ~/last_path 
+ 1102  condor_q
+ 1103  vi ~/last_path 
+ 1104  qlogin -l h_vmem=16G -pe smp 16 -l h_rt=8:00:00
+ 1105  vi ~/last_path 
+ 1106  history > asdasd.txt

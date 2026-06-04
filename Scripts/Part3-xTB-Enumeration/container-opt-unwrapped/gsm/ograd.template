@@ -1,0 +1,34 @@
+#!/bin/bash
+# ograd - Gradient wrapper for GSM/SSM using xTB
+# This file is a template - actual values are filled in at runtime
+
+if [ -z $2 ]
+then
+  echo " need two arguments! "
+  exit
+fi
+ofile=orcain$1.in
+ofileout=orcain$1.out
+molfile=structure$1
+ncpu=$2
+basename="${ofile%.*}"
+
+########## XTB settings: #################
+cd scratch
+
+# Build XYZ from GSM's raw structure file
+wc -l < $molfile > $ofile.xyz
+echo "xTB calculation" >> $ofile.xyz
+cat $molfile >> $ofile.xyz
+
+# Run xTB gradient calculation
+# CHARGE and UHF are replaced at runtime
+xtb $ofile.xyz --grad --chrg CHARGE_PLACEHOLDER --uhf UHF_PLACEHOLDER --gfn 2 > $ofile.xtbout 2>&1
+
+# Convert xTB output to ORCA format
+python tm2orca.py $basename
+
+# Cleanup
+rm -f xtbrestart
+cd ..
+

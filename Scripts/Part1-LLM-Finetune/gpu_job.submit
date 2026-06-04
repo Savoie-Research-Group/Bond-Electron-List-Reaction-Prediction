@@ -1,0 +1,38 @@
+#!/bin/bash
+
+#$ -pe smp 8
+#$ -q gpu@@savoie_h200
+#$ -l gpu_card=1
+#$ -N TQXXX
+#$ -o TQXXX.out
+
+source activate base
+conda activate lora_unsloth
+
+echo "Starting job on `hostname` at `date`"
+
+# Set your main model/download cache (what you already did)
+export HF_HOME="/groups/bsavoie2/zli43/HuggingFace-home/"
+
+# **Set the datasets processing cache location (the fix)**
+export HF_DATASETS_CACHE="/groups/bsavoie2/zli43/HuggingFace-home/datasets"
+
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+
+data_path=/groups/bsavoie2/zli43/Charge-Multiplicity-Sampling/filter/COMBINED.molecular_shards/further-filter/Filter-2metal/data_xxx_path-molsimp/final-geom/
+
+export TRAIN_PATH=$data_path/train.jsonl
+export VAL_PATH=$data_path/val.jsonl
+
+export OUTPUT_DIR=runs/q2.5-3b-xxx/
+export ADAPTER_DIR=$OUTPUT_DIR/final/
+
+export EPOCHS=8
+export MAX_SEQ_LEN=1152
+export PDBS_TRAIN=64
+export LR=3e-5
+
+python train_unsloth_h200_v3.py #--adapter runs/q2.5-3b-xxx/final/
+
+python eval_pn_format_v2.py --test $data_path/test.jsonl --no-reactive-atoms
+
