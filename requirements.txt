@@ -22,3 +22,6 @@ neo4j            # Python driver (requires a running Neo4j server)
 # External (NOT on PyPI -- install separately, see README.md):
 #   yarp          Savoie-group reaction toolkit (adjacency / table_generator)
 #   xtb, gsm/ssm, orca, molsimplify
+dgl>=0.6.0
+scikit-learn>=0.24.0
+networkx>=2.5.0
