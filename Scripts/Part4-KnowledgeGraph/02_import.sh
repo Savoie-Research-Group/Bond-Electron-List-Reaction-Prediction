@@ -20,7 +20,8 @@ CSV_DIR="${1:?Usage: bash 02_import.sh /path/to/csv_dir}"
 
 # Verify CSV files exist
 for f in molecules.csv reactions.csv papers.csv reports.csv \
-         is_reactant.csv yields.csv has_report.csv reported_in.csv; do
+         is_reactant.csv yields.csv spectates.csv transforms_to.csv \
+         has_report.csv reported_in.csv; do
     if [ ! -f "${CSV_DIR}/${f}" ]; then
         echo "ERROR: Missing ${CSV_DIR}/${f}"
         exit 1
@@ -66,6 +67,8 @@ neo4j-admin database import full \
     --nodes=Report="${CSV_DIR}/reports.csv" \
     --relationships="${CSV_DIR}/is_reactant.csv" \
     --relationships="${CSV_DIR}/yields.csv" \
+    --relationships="${CSV_DIR}/spectates.csv" \
+    --relationships="${CSV_DIR}/transforms_to.csv" \
     --relationships="${CSV_DIR}/has_report.csv" \
     --relationships="${CSV_DIR}/reported_in.csv" \
     neo4j

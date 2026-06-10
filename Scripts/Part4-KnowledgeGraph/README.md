@@ -27,7 +27,9 @@ python 01_jsonl_to_csv.py /path/to/reactions.jsonl ./neo4j_csv/
 ```
 
 This reads your full JSONL, deduplicates molecules/reactions/papers, and writes
-8 CSV files (4 node files + 4 relationship files) in Neo4j bulk import format.
+10 CSV files (4 node files + 6 relationship files: `is_reactant`, `yields`,
+`spectates`, `transforms_to`, `has_report`, `reported_in`) in Neo4j bulk import
+format.
 
 Memory: ~4-8 GB for 1.3M entries. Request an interactive HPC node with
 sufficient memory.
@@ -41,6 +43,16 @@ bash 02_import.sh ./neo4j_csv/
 
 This runs `neo4j-admin database import full` against the stopped database.
 Should complete in a few minutes for 1.3M entries.
+
+To rebuild the published graph without regenerating the CSVs, download
+`neo4j_csv.tar.gz` from this paper's Zenodo data record (see the root README for
+the DOI), `tar xf neo4j_csv.tar.gz`, and point Step 2 at the extracted directory.
+A small `example_neo4j_csv/` (generated from `a55a573b9e55f0e5.jsonl`) is included
+here so the import path can be smoke-tested without the full 1.2 GB download:
+
+```bash
+bash 02_import.sh ./example_neo4j_csv/
+```
 
 ### Step 3: Post-import setup
 

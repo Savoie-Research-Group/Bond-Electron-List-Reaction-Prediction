@@ -23,8 +23,17 @@ Scripts/
 │   └── gpu_job.submit            #   SGE submission example (+ example .out logs)
 ├── Part2-LLM-Enumerate/         # batched prediction / reaction enumeration with a trained model
 ├── Part3-xTB-Enumeration/       # xTB + SSM/IRC enumeration workflow (incl. container workflow + GSM templates)
-└── Part4-KnowledgeGraph/        # Neo4j import + example Cypher queries
+├── Part4-KnowledgeGraph/        # Neo4j import + example Cypher queries
+└── Part5-Analysis/              # reaction-exploration paper: prospective validation, statistical case study, Pd network, Ni case study
+    ├── prospective-validation/  #   2026 KG-matching + near-miss (SI S9, Fig 4)
+    ├── statistical-case-study/  #   per-metal OOD + beam-10 shortlist (SI S11, Table 1)
+    ├── pd-network/              #   Pd subgraph panels + hub species (SI S6.5/S8, Fig 3)
+    └── ni-case-study/           #   gold sigma-bond-change derivation (SI S10, Fig 2)
 ```
+
+Parts 1–4 cover the BEL-LLM pipeline (train -> enumerate -> xTB-validate -> knowledge
+graph); Part 5 holds the downstream analyses for the reaction-exploration paper and
+consumes that paper's Zenodo data record. See `Part5-Analysis/README.md`.
 
 Note: a few scratch/alternate variants are kept for completeness (e.g.
 `*-wrong.py`, `bad-*.sh`, `debug_*.py`, `SECOND-*`, `*-new`); the canonical
